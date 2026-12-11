@@ -72,16 +72,16 @@ Rust 2024(9개 모듈) 다차원 수치 시뮬레이션, JOREK-develop(NSTX STAR
 
 ① 4위상 나선 코일 자기장 방정식 ($\mathbf{B}_{\text{helical}}$)
 
-원환 좌표계 $(r, \theta, \phi)$에서 폴로이달 모드 수 $m=4$(4위상팔), 토로이달 모드 수 $n=3$을 갖는 4위상 나선 코일군에 위상 편이 전류 $I_k = I_0 \cos\left(\omega_{\text{helical}} t - \frac{k\pi}{2}\right)$ ($k \in \{0,1,2,3\} \leftrightarrow \{W, X, Y, Z\}$)를 인가할 때, 진공 용기 내부에 형성되는 합성 나선 자기장의 반경·폴로이달 성분은 다음과 같이 주어진다.
+원환 좌표계 $(r, \theta, \phi)$에서 폴로이달 모드 수 $m=4$(4위상팔), 토로이달 모드 수 $n=3$을 갖는 4위상 나선 코일군($k \in \{0,1,2,3\} \leftrightarrow \{W, X, Y, Z\}$)에 직교 시간 위상 전류 $I_k(t) = I_0 \cos\left(\omega_{\text{helical}} t - \frac{k\pi}{2}\right)$를 인가할 때, 각 코일의 공간 권선 위상 $\left(4\theta - n\phi - \frac{k\pi}{2}\right)$과 결합하여 진공 용기 내부에 형성되는 합성 진행 나선 자기장(Traveling Helical Field)의 반경·폴로이달 성분은 다음과 같이 주어진다.
 
 $$
 \begin{aligned}
-B_{r}(r,\theta,\phi,t) &= B_{0}\left(\frac{r}{R_{\text{wall}}}\right)^{3}\sum_{k=0}^{3}\sin\left(4\theta - n\phi - \omega_{\text{helical}}t + \frac{k\pi}{2}\right) \\
-B_{\theta}(r,\theta,\phi,t) &= B_{0}\left(\frac{r}{R_{\text{wall}}}\right)^{3}\sum_{k=0}^{3}\cos\left(4\theta - n\phi - \omega_{\text{helical}}t + \frac{k\pi}{2}\right) + \frac{\mu_{0}I_{p}(r)}{2\pi r}
+B_{r}(r,\theta,\phi,t) &= \frac{B_{0}}{2}\left(\frac{r}{R_{\text{wall}}}\right)^{3}\sum_{k=0}^{3}\cos\left(\omega_{\text{helical}}t - \frac{k\pi}{2}\right)\sin\left(4\theta - n\phi - \frac{k\pi}{2}\right) = B_{0}\left(\frac{r}{R_{\text{wall}}}\right)^{3}\sin(4\theta - n\phi - \omega_{\text{helical}}t) \\
+B_{\theta}(r,\theta,\phi,t) &= \frac{B_{0}}{2}\left(\frac{r}{R_{\text{wall}}}\right)^{3}\sum_{k=0}^{3}\cos\left(\omega_{\text{helical}}t - \frac{k\pi}{2}\right)\cos\left(4\theta - n\phi - \frac{k\pi}{2}\right) + \frac{\mu_{0}I_{p}(r)}{2\pi r} = B_{0}\left(\frac{r}{R_{\text{wall}}}\right)^{3}\cos(4\theta - n\phi - \omega_{\text{helical}}t) + \frac{\mu_{0}I_{p}(r)}{2\pi r}
 \end{aligned}
 $$
 
-여기서 $(r/R_{\text{wall}})^{m-1} = (r/R_{\text{wall}})^3$ 항에 의해 중심부($r \to 0$)에서는 외부 자기장 교란이 0으로 수렴하여 고온 코어 플라즈마의 찢어짐(Tearing)을 방지하고, 외곽 경계면으로 갈수록 4중 나선 자기장 레일이 강하게 형성되어 플라즈마를 회전시키는 가이드 역할을 수행한다.
+여기서 4개 직교 위상 코일의 시공간 곱 합산 항등식에 의해 정재파 성분은 소거되고 단일 진행 나선파만 남으며, $(r/R_{\text{wall}})^{m-1} = (r/R_{\text{wall}})^3$ 항에 의해 중심부($r \to 0$)에서는 외부 자기장 교란이 0으로 수렴하여 고온 코어 플라즈마의 찢어짐(Tearing)을 방지하고 외곽 경계면으로 갈수록 4중 나선 자기장 가이드 레일이 형성된다.
 
 
 ② 9/4 (2.25) 경계 동역학 기반 유효 퍼텐셜 우물 ($U_{\text{eff}}$)
@@ -133,10 +133,10 @@ $$
    안전 계수(Safety Factor) $q(r) = \frac{r B_\phi}{R_0 B_\theta}$에 대해, 이국적 사영 변조 $r_{\text{exotic}}$가 인접 자기면(Flux Surface)의 회전 변환 각도를 주기적으로 교차시킴으로써 유효 자기 전단 $s_{\text{eff}}(r)$가 다음과 같이 증폭된다.
 
    $$
-   s_{\text{eff}}(r) = \frac{r}{q}\frac{dq}{dr} = s_{0}(r) + \frac{r}{r_{\text{exotic}}}\frac{\partial r_{\text{exotic}}}{\partial r} + 4\delta_{2}\sin(4\theta - 3\phi)
+   s_{\text{eff}}(r) = s_{0}(r) + \Big\lvert 4\delta_{2}\sin(4\theta - 3\phi) + 4\delta_{1}(wx + yz) \Big\rvert + \gamma_{\text{ex}}\left(\frac{r}{R_{\text{wall}}}\right)^{2}
    $$
 
-   증폭된 국소 자기 전단($\lvert s_{\text{eff}} \rvert \gg s_0$)은 미세 난류 소용돌이(Micro-turbulence)가 거시적 자기 섬(Magnetic Island)으로 성장하기 전에 전단 유동(Sheared Flow)으로 분쇄하여 찢어짐 불안정성을 억제한다.
+   여기서 $s_0(r) = \frac{r}{q_0}\frac{dq_0}{dr}$는 표준 매끄러운 토카막의 기본 자기 전단이며, 절댓값 항은 방향(부호)과 무관하게 난류 와류를 찢어내는 4위상팔($w, x, y, z$) 교차 및 나선 주름의 국소 전단 구배 크기를, $\gamma_{\text{ex}}(r/R_{\text{wall}})^2$ ($\gamma_{\text{ex}} = 0.35$)는 중심 코어($r \to 0$)의 전단 교란을 $0$으로 유지하면서 외곽 경계면으로 갈수록 제곱 비례로 증폭되는 반경 방향 비선형 전단 보강항을 나타낸다. 증폭된 유효 자기 전단($s_{\text{eff}} \gg s_0$)은 미세 난류 소용돌이(Micro-turbulence)가 거시적 자기 섬(Magnetic Island)으로 성장하기 전에 전단 유동(Sheared Flow)으로 분쇄하여 찢어짐 불안정성을 억제한다.
 
 2. **전준대칭(Quasi-Symmetry) 우물을 통한 바나나 궤도 표류 억제:**
    표준 토카막에서는 토로이달 자기장 기울기($B \propto 1/R$)로 인해 포획 입자가 바나나 궤도를 그리며 반경 방향으로 이탈한다. 반면 이국적 $\tilde{S}^{4}$의 4중 위상팔($W, X, Y, Z$) 사영 공간에서는 입자가 나선 계곡을 따라 이동할 때 자기장 세기 $\lvert\mathbf{B}\rvert$의 변조가 상쇄되어 부저항 자기장 우물(Omnigenous Potential Well)이 형성된다. 이로써 신고전 수송(Neoclassical Transport) 손실과 바나나 궤도 이탈이 획기적으로 감축된다.
@@ -277,7 +277,8 @@ $$
    \frac{1}{K_{\text{sync}}(t)}\frac{dK_{\text{sync}}(t)}{dt} \ll K_{\text{sync}}(t) \quad \iff \quad \frac{d\eta_{\text{act}}}{dt} \ll \kappa_{0}\eta_{\text{act}}^{2}
    $$
 
-   * **초기 점화 및 저출력 스캔 단계 ($\eta_{\text{act}} = 12.5\%$, `Trit = 0` 개방 $87.5\%$):** 가동 초기에는 72방위각 중 최소 대칭 단위인 9개 채널($12.5\%$)만 점화하고 나머지 63개 채널($87.5\%$)을 High-Z(`Trit = 0`) 전파 투명 수신 창으로 개방한다. 이를 통해 초기 플라즈마에 충격파를 주지 않으면서 고유 회전 주파수($\omega_{\text{helical}}$)와 초기 위상을 송신 간섭 없이 정밀 포착하여 아놀드 혀 위상 잠금을 먼저 확립한다.
+   * **초기 점화 및 저출력 스캔 단계 ($\eta_{\text{act}} = 12.5\%$, `Trit = 0` 개방 $87.5\%$):** 가동 초기에는 72방위각 중 **4위상·양극성($4 \times 2$) 8중 축소 대칭의 최소 점화 단위인 9개 채널($12.5\%$)**만 점화하고 나머지 63개 채널($87.5\%$)을 High-Z(`Trit = 0`) 전파 투명 수신 창으로 개방한다. 이를 통해 초기 플라즈마에 충격파를 주지 않으면서 고유 회전 주파수($\omega_{\text{helical}}$)와 초기 위상을 송신 간섭 없이 정밀 포착하여 아놀드 혀 위상 잠금을 먼저 확립한다.
+
 
    * **정상 운전 및 상시 동적 감시 단계 ($\eta_{\text{act}} \approx 40\% \sim 45\%$, `Trit = 0` 개방 $55\% \sim 60\%$):** 위상 잠금 완료 후 단열 램프업을 거쳐 정상 출력에 도달한 이후에도 전체 소자의 $55\% \sim 60\%$는 여전히 `Trit = 0` 수신 창으로 열려 있어 상시 레이더 관측이 유지된다. 나아가 HW 배럴 시프터(`rotate_right`)가 송신 슬롯($+1, -1$)을 플라즈마 회오리를 따라 계속 순환 이동시키므로, 전체 4,608소자가 고정된 송신·수신 역할 없이 마이크로초 단위로 동적 개구면(Dynamic Aperture)을 형성하며 전 방위각 경계면과 ELM 전조를 끊임없이 감시한다.
 
@@ -295,9 +296,9 @@ $$
 | **2. 3D 4위상 나선 코일 & 회오리 궤적**<br>(`helical_vortex_3d.rs`) | $R_0=3,000\text{ mm}, R_{\text{wall}}=900\text{ mm}$, 4위상 나선 코일(W,X,Y,Z) 회전 자기장 + $\Gamma_{\text{TR}}$ 결합 ($800\,\mu\text{s}$ 추적) | • 3D 수렴 껍질: $225.037\text{ mm}$ (오차 0.0164%)<br>• 회오리 완료 회전수: 10.00회<br>• 코어($r=10\text{ mm}$) 교란비: 0.000001<br>• 비평형 대조군($\Gamma=0.5$): 내벽 충돌(`true`) | 3D 나선 회오리 회전 중에도 9/4 에너지 껍질 유지와 코어 자기장 보호, 그리고 $\Gamma_{\text{TR}}$ 평형 조건의 필수성을 실증 |
 | **3. 2D 폴로이달 파동 격자 & 캔슬링**<br>(`wave_lattice_2d.rs`) | $R_{\text{wall}}=900\text{ mm}$ ($200 \times 200$ 격자), 비주기 I/Q + $\Sigma\Delta$ 양자화 72방위각 조향 및 국소 ELM(18.5000) 인가 | • 중심 코어(+1 핀치) 진폭: +19.1733<br>• 9/4 수송 장벽(-1 척력) 진폭: -4.1958<br>• 실제 간섭 상쇄 후 ELM 잔류 진폭: **2.1538** (**18.68 dB 억제**) | 단일 안테나 어레이의 비주기 I/Q·$\Sigma\Delta$ 입체 간섭으로 중심 응집과 경계 차단, 돌발 난류 억제를 동시 실증 |
 | **4. 균형 3진 H-브리지 전력 회생**<br>(`ternary_power.rs`) | 4,608소자 AESA ($P_{\text{RF}}=250\text{ W}$), 활성 비율 $\eta_{\text{act}} \in \{35\%, 45\%, 56\%\}$, Trit=0 High-Z 개방 및 94% 무효 에너지 회생 | 기존 1,313.28 kW → 3진 292.21 ~ 576.69 kW<br>(회생 80.05 ~ 118.25 kW, 절감률 56.09% ~ 77.75%) | 아날로그 증폭기 바이어스 대기 전력 및 감쇠 열손실을 원천 제거하여 냉각 부하 대폭 감축 |
-| **5. 돌림노래 위상 선행 잠금**<br>(`staggered_canon.rs`) | 플라즈마 회전 $12.5\text{ kHz}$ ($\pm 180\text{ Hz}$ 요동), 관측 지연 $\tau_{\text{lag}} = 15 \sim 85\,\mu\text{s}$, 물리 결합 상수 $K_{\text{sync}} = \kappa_0\eta_{\text{act}} = 108,000\text{ rad/s}$ | 미보상 제어기 발산($22.79^\circ \sim 157.21^\circ$) 대비<br>돌림노래 최대 위상 오차 **`0.29°`** (전 구간 100% 잠금, $\le 2.5^\circ$) | 배럴 시프트와 64링 공간 간섭 보간이 아놀드 혀 조건을 충족하여 지연 길이에 무관하게 정밀 위상 잠금 달성 |
+| **5. 돌림노래 위상 선행 잠금**<br>(`staggered_canon.rs`) | 플라즈마 회전 $12.5\text{ kHz}$ ($\pm 180\text{ Hz}$, $2.1\text{ kHz}$ 교번 요동), 관측 지연 $\tau_{\text{lag}} = 15 \sim 85\,\mu\text{s}$, 물리 결합 상수 $K_{\text{sync}} = \kappa_0\eta_{\text{act}} = 108,000\text{ rad/s}$ | 미보상 제어기 발산($22.79^\circ \sim 157.21^\circ$) 대비<br>돌림노래 잔류 위상 진동 오차 **`0.29°`** (순수 정적 Adler 하한 $0.60^\circ$를 64링 서브슬롯 보간·동적 감쇠로 추가 억제) | 배럴 시프트와 64링 공간 간섭 보간이 아놀드 혀 조건을 충족하여 지연 길이에 무관하게 정밀 위상 잠금 달성 |
 | **6. Zero-MUL 9/4 이중 방어선 인터록**<br>(`hw_interlock.rs`) | 내벽 보호 한계 $r_{\text{floor}} = 100\text{ mm}$ ($r_{\text{lim}} = 225\text{ mm}$), 내벽 거리 $225 \rightarrow 50\text{ mm}$ 단계별 침범 테스트 | 제곱근·나눗셈 0% 정수 비트 시프트만으로<br>225 mm 미만 `WARN (9/4 RESTORE)`, 100 mm 미만 즉시 `BLOCKED (0W CUT)` 판정 | 1차 능동 복원과 2차 2 ns 물리 차단의 이중 방어선으로 내벽 열속 손상을 원천 차단 |
-| **7. 초기 레이더 스캔 & 단열 램프업**<br>(`staggered_canon.rs`) | 초기 87.5% 소자 개방(`Trit=0`, 12.5% 점화) 레이더 추적 후 단열 조건($\frac{d\eta_{\text{act}}}{dt} \ll \kappa_0\eta_{\text{act}}^2$) 램프업 ($12.5\% \rightarrow 45.0\%$) | • 레이더 고유 주파수 추정: **12,497.8 Hz** (실제 12,500.0 Hz, 오차 2.2 Hz)<br>• 단열 램프업 위상 오차: **`0.03°`** (비단열 충격 램프업 이탈 **`18.03°`**) | 점화 초기 비선형 충격파를 방지하고 플라즈마 고유 리듬에 동기화하며 무충격으로 9/4 평형에 안착 |
+| **7. 초기 레이더 스캔 & 단열 램프업**<br>(`staggered_canon.rs`) | 초기 87.5% 소자 개방(`Trit=0`, 8중 축소 대칭 9채널 점화) 시간 영역 PLL 주파수 추적($T=500\text{ ms}$ 환산 분해능 $\Delta f = 2.0\text{ Hz}$) 후 단열 램프업 ($12.5\% \rightarrow 45.0\%$) | • 레이더 고유 주파수 추정: **12,497.8 Hz** (실제 12,500.0 Hz, 오차 2.2 Hz)<br>• 단열 램프업 위상 오차: **`0.03°`** (비단열 충격 램프업 이탈 **`18.03°`**) | 점화 초기 비선형 충격파를 방지하고 플라즈마 고유 리듬에 동기화하며 무충격으로 9/4 평형에 안착 |
 
 
 
