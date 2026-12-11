@@ -176,16 +176,13 @@
                 for (int ch = 0; ch < NUM_CHANNELS; ch++) begin
                     logic [1:0] raw_t;
                     logic [1:0] eff_t;
-                    logic       local_invert;
                     raw_t = st2_trit_shifted[ch];
 
-                    // 전역 극성 반전(st2_rho) 또는 2.25 OS-CFAR 국소 ELM 감지 시 자율 역위상 전환
-                    local_invert = st2_rho ^ cfar_flags_comb[ch];
-
-                    if (cfar_flags_comb[ch] && (raw_t == 2'b00)) begin
-                        // ELM 감지 채널이 대기(0) 상태였더라도 즉시 역위상(-1) 척력 방어 투입
+                    if (cfar_flags_comb[ch]) begin
+                        // 2.25 OS-CFAR 국소 ELM 감지 시 기존 상태(+1, 0, -1)와 무관하게 무조건 역위상(-1) 척력 방어 강제 투입
                         eff_t = 2'b11;
-                    end else if (local_invert && (raw_t[0] == 1'b1)) begin
+                    end else if (st2_rho && (raw_t[0] == 1'b1)) begin
+                        // 전역 극성 반전(st2_rho=1) 적용
                         eff_t = {~raw_t[1], 1'b1};
                     end else begin
                         eff_t = raw_t;

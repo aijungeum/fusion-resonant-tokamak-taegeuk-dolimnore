@@ -201,6 +201,24 @@ module tb_taegeuk_ternary_power_ctrl;
         check_cond(get_ch_gate(10) === 4'b0000,
                    "TEST 3-3: ELM 소멸 후 Ch10 High-Z(4'b0000) 자동 복귀");
 
+        // [TEST 3-4] 활성 +1 채널(Ch40)에 CFAR ELM 스파이크 발생 -> 반드시 -1(4'b0110)로 강제 전환 검증
+        @(negedge clk);
+        sensor_mag_in[40*16+:16] = 16'd260;  // 활성 +1 채널(Ch40)에 ELM 스파이크 주입
+        sensor_mag_in[4*16  +: 16] = 16'd260; // 이미 역위상 -1인 채널(Ch4)에도 ELM 스파이크 주입
+
+        @(posedge clk);  // 1클럭(2ns) 경과
+        #0.1;
+        check_cond(get_ch_gate(40) === 4'b0110,
+                   "TEST 3-4: 활성 +1 채널(Ch40) CFAR 감지 시 역위상 -1(4'b0110) 강제 전환 일치");
+        check_cond(get_ch_gate(4) === 4'b0110,
+                   "TEST 3-5: 기존 -1 채널(Ch4) CFAR 감지 시 정위상 오반전 없이 -1(4'b0110) 방어 유지 일치");
+
+        // 센서 초기화 후 원래 상태(+1, -1) 복귀 확인
+        @(negedge clk);
+        sensor_mag_in = '0;
+        @(posedge clk);
+        #0.1;
+
         // ---------------------------------------------------------------------
         // [TEST 4] 9/4 이중 방어선 인터록 검증
         // 1단계: r = 150 mm (22,500) -> 10,000 <= 22,500 < 50,625 -> 1차 경보(envelope_warn_9_4=1)
