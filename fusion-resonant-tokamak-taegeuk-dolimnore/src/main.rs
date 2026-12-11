@@ -116,7 +116,7 @@ fn main() {
                 hv.final_shell_dist_from_wall_mm, hv.shell_error_percent
             );
             println!(
-                "    • 800 μs 동안 완료된 나선 회오리 회전수: {:.2}회 | 중심 코어 자기장 교란비: {:.6}",
+                "    • 800 μs 동안 완료된 나선 회오리 회전수: {:.2}회 | 중심 코어 자기장 교란비: {:.2e}",
                 hv.helical_rotations_completed, hv.core_magnetic_ripple_ratio
             );
             println!(

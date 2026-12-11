@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#     "numpy,
+#     "numpy",
 #     "pandas",
 # ]
 # ///
@@ -191,7 +191,10 @@ if __name__ == "__main__":
         p for p in discovered["in_files"]
         if any(k in str(p).lower() for k in ["elm", "tearing", "iter", "mast", "jet"])
     ]
+    if not preferred and not discovered["in_files"]:
+        raise FileNotFoundError(f"{JOREK_ROOT} 내 in_* 파일이 없습니다.")
     target_in = preferred[0] if preferred else discovered["in_files"][0]
+
     geom = parse_real_jorek_namelist(target_in)
 
     # 동일 폴더 내 wall 파일이 있으면 함께 로드

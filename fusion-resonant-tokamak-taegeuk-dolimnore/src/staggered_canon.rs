@@ -48,6 +48,7 @@ pub fn simulate_staggered_canon_lockin(
     for i in 0..steps {
         let t = (i as f64) * dt;
         // 플라즈마 회전 속도의 난류 요동 (+-180 Hz)
+        // 2.1 kHz : 1초에 12,500바퀴를 도는 초고속 플라즈마가 자기장 주름을 지나가면서 0.48 ms(1초에 2,100번)마다 속도가 빨라졌다 느려졌다(12,320 Hz ~ 12,680 Hz) 출렁이는 현상
         let delta_omega = 2.0_f64 * PI * 180.0_f64 * (2.0_f64 * PI * 2100.0_f64 * t).sin();
 
         // 논문 4.3절 위상차 동역학 방정식:
