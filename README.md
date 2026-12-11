@@ -117,7 +117,7 @@ uv run z_verify_all_taegeuk.py
 | **500 MHz Zero-MUL RTL 합성** | Verilator **15/15 PASS**, Yosys **50,257 gate cells (555 FFs)**<br>하드웨어 DSP / 곱셈기 **0 cells (0%)** | 4위상 인라인 복호·2.25 OS-CFAR 1-클럭 ELM 자율 진압·9/4 이중 방어선 인터록 실증 |
 
 
-## Taegeuk Dolimnore Resonant Tokamak
+## 태극 공명 토카막: AESA Canon (Phase-Leading Fusion Control)
 
 analysis/3_cad_stl_models 
 
