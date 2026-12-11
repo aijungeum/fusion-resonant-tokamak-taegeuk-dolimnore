@@ -1,0 +1,16 @@
+[package]
+name = "fusion-resonant-tokamak-taegeuk-dolimnore"
+version = "0.1.0"
+edition = "2024"
+authors = ["<aijungeum.com><aijungeum@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/aijungeum/fusion-resonant-tokamak-taegeuk-dolimnore"
+description = "Taegeuk Dolimnore Resonant Tokamak: A Full-Stack Architecture Integrating 4-Phase Helical Vessel, Ternary AESA Power Controller, and Staggered-Canon Zero-MUL Control Based on Dual-Radix Arithmetic and 9/4 Boundary Dynamics"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[dependencies]

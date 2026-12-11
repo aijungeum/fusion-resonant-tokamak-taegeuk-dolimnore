@@ -1,0 +1,8 @@
+.DS_Store
+*.png 
+*.csv
+*.stl
+
+target/
+obj_dir/
+__pycache__/
