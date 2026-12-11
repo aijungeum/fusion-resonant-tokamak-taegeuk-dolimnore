@@ -114,3 +114,10 @@ uv run z_verify_all_taegeuk.py
 | **JOREK 실물 데이터 증류 연동** | NSTX 비원형 경계 2.25 OS-CFAR + $\Sigma\Delta$ 증류 $\eta_{\text{act}} = \mathbf{40.3\%}$<br>(H-브리지 전력 **71.9% 절감**, 4위상팔 암호화 144-bit 패킷 생성) | 실제 X-point 토카막 형상에서도 정위상·역위상 균형 및 희소 개구면 절전 운전 실증 |
 | **500 MHz Zero-MUL RTL 합성** | Verilator **15/15 PASS**, Yosys **50,257 gate cells (555 FFs)**<br>하드웨어 DSP / 곱셈기 **0 cells (0%)** | 4위상 인라인 복호·2.25 OS-CFAR 1-클럭 ELM 자율 진압·9/4 이중 방어선 인터록 실증 |
 
+
+## Taegeuk Dolimnore Resonant Tokamak
+
+analysis/3_cad_stl_models 
+
+![이미지](./fusion-resonant-tokamak-taegeuk-dolimnore-vessel-coils.avif)
+
