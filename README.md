@@ -11,7 +11,7 @@
 * **Date:** December 11, 2026
 * **License:** MIT
 
-* **Papers:** [한국어 논문](./PAPER_KO.md) 
+* **Papers:** [한국어 논문](./PAPER_KO.md) | [English Paper](./PAPER_EN.md)
 ---
 
 ## 1. 연구 개요 (Overview)
