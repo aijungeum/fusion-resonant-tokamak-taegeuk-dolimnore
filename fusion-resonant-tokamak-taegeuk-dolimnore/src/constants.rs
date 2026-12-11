@@ -7,6 +7,9 @@ pub const R_FLOOR_MM: f64 = 100.0;
 /// 9/4 (2.25) 경계 포락선 거리 (mm) -> 중심 기준 r = 675 mm
 pub const R_LIMIT_MM: f64 = 225.0;
 
+/// 폴로이달(고리) 방향 AESA 링 수 (64링)
+pub const NUM_AESA_RINGS: usize = 64;
+
 /// 방위각 AESA 소자 수 (5도 간격)
 pub const NUM_AZIMUTH_AESA: usize = 72;
 

@@ -6,7 +6,7 @@
 
 *(Taegeuk Dolimnore Resonant Tokamak: A Full-Stack Architecture Integrating 4-Phase Helical Vessel, Ternary AESA Power Controller, and Staggered-Canon Zero-MUL Control Based on Dual-Radix Arithmetic and 9/4 Boundary Dynamics)*
 
-* **Author:** KYG (`aijungeum@gmail.com`)
+* **Author:** KYG (aijungeum@gmail.com)
 * **Affiliation:** [AiJungEum Research](https://aijungeum.com)
 * **Date:** December 11, 2026
 * **License:** MIT

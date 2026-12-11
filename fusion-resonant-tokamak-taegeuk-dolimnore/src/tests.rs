@@ -48,3 +48,22 @@ fn test_zero_mul_9_4_interlock_exactness() {
     let (state_blocked, _, _) = hw_check_9_4_interlock(99_999, floor_um);
     assert_eq!(state_blocked, InterlockState::EmergencyCut);
 }
+
+#[test]
+fn test_adiabatic_soft_rampup_radar_scan_lock() {
+    let m = crate::staggered_canon::simulate_adiabatic_soft_rampup();
+    assert!(
+        (m.estimated_freq_hz - m.true_freq_hz).abs() < 5.0,
+        "레이더 스캔 주파수 추정 오차 과다: est={} Hz",
+        m.estimated_freq_hz
+    );
+    assert!(
+        m.adiabatic_max_phase_err_deg <= 2.5,
+        "단열 램프업 위상 잠금 이탈: {} deg",
+        m.adiabatic_max_phase_err_deg
+    );
+    assert!(
+        m.lock_maintained,
+        "단열 램프업 대비 충격 램프업 안정성 차별화 검증 실패"
+    );
+}

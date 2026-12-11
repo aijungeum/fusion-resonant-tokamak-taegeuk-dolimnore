@@ -16,7 +16,7 @@ use constants::{GAMMA_TR_EXACT, R_FLOOR_MM, R_WALL_MM};
 use helical_vortex_3d::simulate_3d_helical_vortex;
 use hw_interlock::{InterlockState, hw_check_9_4_interlock};
 use potential_well::simulate_potential_well_convergence;
-use staggered_canon::simulate_staggered_canon_lockin;
+use staggered_canon::{simulate_adiabatic_soft_rampup, simulate_staggered_canon_lockin};
 use ternary_power::simulate_ternary_hbridge_power;
 use wave_lattice_2d::simulate_and_export_2d_wave_lattice;
 
@@ -130,4 +130,17 @@ fn main() {
         }
         Err(e) => eprintln!("    • 3D 나선 시뮬레이션 오류: {}", e),
     }
+
+    // [검증 7] 초기 저출력 레이더 스캔(87.5% Trit=0 개방) 및 단열 램프업(Soft Ramp-up) 시동 검증
+    println!("\n[7] 초기 저출력 레이더 스캔 및 단열 램프업(Adiabatic Soft Ramp-up) 시동 검증");
+    let ramp = simulate_adiabatic_soft_rampup();
+    println!(
+        "    • [단열 램프업 시동 검증] 초기활성={:.1}% -> 최종={:.1}%, 레이더추정={:.1}Hz (실제={:.1}Hz), 단열오차={:.2}° (충격램프오차={:.2}°)",
+        ramp.initial_active_ratio * 100.0,
+        ramp.final_active_ratio * 100.0,
+        ramp.estimated_freq_hz,
+        ramp.true_freq_hz,
+        ramp.adiabatic_max_phase_err_deg,
+        ramp.shock_hard_ramp_max_err_deg
+    );
 }
