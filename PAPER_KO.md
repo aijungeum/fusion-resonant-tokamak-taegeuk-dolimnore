@@ -264,26 +264,26 @@ $$
 1. **이중 위상 정합 조건 (Coarse Barrel-Shift + Fine Interference Condition)**:
    HW 배럴 시프터의 정수 슬롯 이동 $\Delta s$ 이후 남는 반 슬롯($\le 2.5^\circ$) 이내 잔여 오차를 64링 AESA 공간 간섭($\theta\text{sub}$)으로 연속 보간하여 잔류 이산화 오차를 $0.04^\circ$ 이내로 소거한다.
 
-   $$
-   \Delta s = \mathrm{round}\left(\frac{72 \cdot \omega_{\text{helical}} \cdot \tau_{\text{lag}}}{2\pi}\right), \quad \left\lvert \omega_{\text{helical}}\tau_{\text{lag}} - (\theta_{\text{shift}} + \theta_{\text{sub}}) \right\rvert \le \frac{\pi}{72 \times 64} \quad (0.039^{\circ}\text{ 이내})
-   $$
+$$
+\Delta s = \mathrm{round}\left(\frac{72 \cdot \omega_{\text{helical}} \cdot \tau_{\text{lag}}}{2\pi}\right), \quad \left\lvert \omega_{\text{helical}}\tau_{\text{lag}} - (\theta_{\text{shift}} + \theta_{\text{sub}}) \right\rvert \le \frac{\pi}{72 \times 64} \quad (0.039^{\circ}\text{ 이내})
+$$
 
 
 2. **아놀드 혀(Arnold Tongue) 위상 잠금 주파수 조건**:
    공간 간섭 보간으로 이산화 오차가 사실상 소거되므로, 결합 이득 $K_{\text{sync}}$가
    플라즈마 회전 속도의 난류 요동($\delta\omega_{\text{helical}}$)을 압도하면 전 지연 구간에서 반 슬롯($2.5^\circ$) 이내의 엄격한 위상 잠금이 보장된다.
 
-   $$
-   K_{\text{sync}}(\eta_{\text{act}}) > \frac{\left\lvert \delta\omega_{\text{helical}} \right\rvert}{\sin(\pi / 72)}
-   $$
+$$
+K_{\text{sync}}(\eta_{\text{act}}) > \frac{\left\lvert \delta\omega_{\text{helical}} \right\rvert}{\sin(\pi / 72)}
+$$
 
 3. **점진적 공명 램프업(Soft Ramp-up) 단열 조건 및 동적 레이더 수신 창 운용**:
    초기 점화 시 활성 소자 비율 $\eta_{\text{act}}(t)$를 급격히 올리면 비선형 충격파로 인해 위상 잠금이 깨지므로,
    결합 이득의 상승 속도가 위상 수렴 시간상수($\tau_{\text{lock}}$)보다 느리게 증가하도록 단열 램프업한다.
 
-   $$
-   \frac{1}{K_{\text{sync}}(t)}\frac{dK_{\text{sync}}(t)}{dt} \ll K_{\text{sync}}(t) \quad \iff \quad \frac{d\eta_{\text{act}}}{dt} \ll \kappa_{0}\eta_{\text{act}}^{2}
-   $$
+$$
+\frac{1}{K_{\text{sync}}(t)}\frac{dK_{\text{sync}}(t)}{dt} \ll K_{\text{sync}}(t) \quad \iff \quad \frac{d\eta_{\text{act}}}{dt} \ll \kappa_{0}\eta_{\text{act}}^{2}
+$$
 
 
    * **초기 점화 및 저출력 스캔 단계 ($\eta_{\text{act}} = 12.5\%$, `Trit = 0` 개방 $87.5\%$):** 가동 초기에는 72방위각 중 **4위상·양극성($4 \times 2$) 8중 축소 대칭의 최소 점화 단위인 9개 채널($12.5\%$)**만 점화하고 나머지 63개 채널($87.5\%$)을 High-Z(`Trit = 0`) 전파 투명 수신 창으로 개방한다. 이를 통해 초기 플라즈마에 충격파를 주지 않으면서 고유 회전 주파수($\omega_{\text{helical}}$)와 초기 위상을 송신 간섭 없이 정밀 포착하여 아놀드 혀 위상 잠금을 먼저 확립한다.
