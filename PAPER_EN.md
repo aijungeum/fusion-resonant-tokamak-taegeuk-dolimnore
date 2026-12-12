@@ -244,19 +244,22 @@ $$
 where $M = 72$ is the number of azimuthal AESA elements, $\Delta t_{\text{slot}}$ is the shift clock period, and $K_{\text{sync}}(\eta_{\text{act}})$ is the RF-to-plasma locking gain proportional to the active element ratio $\eta_{\text{act}}$. Convergence to a stable fixed point ($\frac{d(\Delta\Phi)}{dt} = 0, \frac{d^2(\Delta\Phi)}{dt^2} < 0$) is guaranteed by three sufficient conditions:
 
 1. **Dual-Stage Phase Alignment Condition (Coarse Barrel-Shift + Fine Interference):**
-   Residual sub-slot errors ($\le 2.5^\circ$) remaining after integer barrel shifting $\Delta s$ are continuously interpolated across the 64-ring AESA array ($\theta_{\text{sub}}$), bounding discretization error within $0.039^\circ$:
+   Residual sub-slot errors ($\le 2.5^\circ$) remaining after integer barrel shifting $\Delta s$ are continuously interpolated across the 64-ring AESA array ($\theta_{\text{sub}}$), bounding discretization error within $0.039^\circ$:  
+
 $$
 \Delta s = \mathrm{round}\left(\frac{72 \cdot \omega_{\text{helical}} \cdot \tau_{\text{lag}}}{2\pi}\right), \quad \left\lvert \omega_{\text{helical}}\tau_{\text{lag}} - (\theta_{\text{shift}} + \theta_{\text{sub}}) \right\rvert \le \frac{\pi}{72 \times 64} \quad (\le 0.039^{\circ})
 $$
 
 2. **Arnold Tongue Phase-Locking Frequency Condition:**
-   With discretization error suppressed by spatial interpolation, strict phase lock-in within half a slot ($2.5^\circ$) is maintained across all delay regimes whenever locking gain $K_{\text{sync}}$ dominates rotational turbulence fluctuations ($\delta\omega_{\text{helical}}$):
+   With discretization error suppressed by spatial interpolation, strict phase lock-in within half a slot ($2.5^\circ$) is maintained across all delay regimes whenever locking gain $K_{\text{sync}}$ dominates rotational turbulence fluctuations ($\delta\omega_{\text{helical}}$):  
+
 $$
 K_{\text{sync}}(\eta_{\text{act}}) > \frac{\left\lvert \delta\omega_{\text{helical}} \right\rvert}{\sin(\pi / 72)}
 $$
 
 3. **Adiabatic Soft Ramp-Up Condition and Dynamic Radar Receive-Window Operation:**
-   Abruptly increasing $\eta_{\text{act}}(t)$ at ignition induces nonlinear shockwaves that break phase lock-in. Instead, power is ramped adiabatically such that the rate of change of locking gain remains much slower than the phase convergence rate ($\tau_{\text{lock}}^{-1} = K_{\text{sync}}$):
+   Abruptly increasing $\eta_{\text{act}}(t)$ at ignition induces nonlinear shockwaves that break phase lock-in. Instead, power is ramped adiabatically such that the rate of change of locking gain remains much slower than the phase convergence rate ($\tau_{\text{lock}}^{-1} = K_{\text{sync}}$):  
+
 $$
 \frac{1}{K_{\text{sync}}(t)}\frac{dK_{\text{sync}}(t)}{dt} \ll K_{\text{sync}}(t) \quad \iff \quad \frac{d\eta_{\text{act}}}{dt} \ll \kappa_{0}\eta_{\text{act}}^{2}
 $$
