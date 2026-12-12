@@ -5,10 +5,10 @@
 
 (Taegeuk Dolimnore Resonant Tokamak: A Full-Stack Architecture Integrating 4-Phase Helical Vessel, Ternary AESA Power Controller, and Staggered-Canon Zero-MUL Control Based on Dual-Radix Arithmetic and 9/4 Boundary Dynamics)
 
-• 저자: KYG (aijungeum@gmail.com)
-• 소속: AiJungEum Research (https://aijungeum.com)
-• 저장소: https://github.com/aijungeum/fusion-resonant-tokamak-taegeuk-dolimnore 
-• 작성일: 2026년 12월 11일
+• 저자: KYG (aijungeum@gmail.com)  
+• 소속: AiJungEum Research (https://aijungeum.com)  
+• 저장소: https://github.com/aijungeum/fusion-resonant-tokamak-taegeuk-dolimnore   
+• 작성일: 2026년 12월 11일  
 
 --- 
 
@@ -235,7 +235,7 @@ $$
 
 AESA 레이더가 플라즈마 상태를 관측하고 3진 전력 제어기가 빔을 발사하기까지는 물리적 루프 지연($\tau_{\text{lag}}$)이 존재한다. 본 시스템은 ① 하드웨어 배럴 시프터(`rotate_right`)를 통한 정수 슬롯 거친 조향($5^\circ$ 단위)과 ② 인접한 $64\text{링} \times 72\text{방위각}$ AESA 소자 간 마이크로파 중첩을 이용한 공간 간섭 서브-슬롯 보간(Sub-slot Beam Interpolation, $5^\circ / 64 \approx 0.078^\circ$ 분해능)을 결합하여 지연을 동기화 수단으로 전환한다.
 
-
+```
 [시각 t: 관측] 섹터 k에서 밀도 요동(Δn_e) 포착 (AESA 수신 모드)
       │
       ├─── (루프 지연 τ_lag 동안 플라즈마 회오리가 Δθ = ω_helical · τ_lag 만큼 회전)
@@ -245,7 +245,7 @@ AESA 레이더가 플라즈마 상태를 관측하고 3진 전력 제어기가 �
       └─ ② [AESA 미세 간섭] 잔여 반 슬롯(±2.5°) 위상차 δθ_sub를 인접 채널 3진 파동 간섭으로 연속 보간
       │
       └───▶ 섹터 (k + Δs) 및 인접 소자의 합성 파동 마루가 도착 시점에 0.08° 정밀도로 선제 정합!
-
+```
 
 
 
