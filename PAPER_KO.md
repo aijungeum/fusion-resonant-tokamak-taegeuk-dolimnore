@@ -137,9 +137,9 @@ $$
 1. **비매끄러운 곡률 주름에 의한 강한 자기 전단(Strong Magnetic Shear) 형성:**
    안전 계수(Safety Factor) $q(r) = \frac{r B_\phi}{R_0 B_\theta}$에 대해, 이국적 사영 변조 $r_{\text{exotic}}$가 인접 자기면(Flux Surface)의 회전 변환 각도를 주기적으로 교차시킴으로써 유효 자기 전단 $s_{\text{eff}}(r)$가 다음과 같이 증폭된다.
 
-   $$
-   s_{\text{eff}}(r) = s_{0}(r) + \Big\lvert 4\delta_{2}\sin(4\theta - 3\phi) + 4\delta_{1}(wx + yz) \Big\rvert + \gamma_{\text{ex}}\left(\frac{r}{R_{\text{wall}}}\right)^{2}
-   $$
+$$
+s_{\text{eff}}(r) = s_{0}(r) + \Big\lvert 4\delta_{2}\sin(4\theta - 3\phi) + 4\delta_{1}(wx + yz) \Big\rvert + \gamma_{\text{ex}}\left(\frac{r}{R_{\text{wall}}}\right)^{2}
+$$
 
    여기서 $s_0(r) = \frac{r}{q_0}\frac{dq_0}{dr}$는 표준 매끄러운 토카막의 기본 자기 전단이며, 절댓값 항은 방향(부호)과 무관하게 난류 와류를 찢어내는 4위상팔($w, x, y, z$) 교차 및 나선 주름의 국소 전단 구배 크기를, $\gamma_{\text{ex}}(r/R_{\text{wall}})^2$ ($\gamma_{\text{ex}} = 0.35$)는 중심 코어($r \to 0$)의 전단 교란을 $0$으로 유지하면서 외곽 경계면으로 갈수록 제곱 비례로 증폭되는 반경 방향 비선형 전단 보강항을 나타낸다. 증폭된 유효 자기 전단($s_{\text{eff}} \gg s_0$)은 미세 난류 소용돌이(Micro-turbulence)가 거시적 자기 섬(Magnetic Island)으로 성장하기 전에 전단 유동(Sheared Flow)으로 분쇄하여 찢어짐 불안정성을 억제한다.
 

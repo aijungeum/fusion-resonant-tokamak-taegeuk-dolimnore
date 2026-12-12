@@ -126,9 +126,9 @@ Here, the $(r/R_{\text{wall}})^2$ scaling preserves smooth concentric magnetic s
 1. **Strong Magnetic Shear Formation via Non-Smooth Curvature Wrinkles:**
    For the safety factor $q(r) = \frac{r B_\phi}{R_0 B_\theta}$, the exotic projection modulation $r_{\text{exotic}}$ periodically crosses the rotational transform angles of adjacent flux surfaces, amplifying the effective magnetic shear $s_{\text{eff}}(r)$ as:
 
-   $$
-   s_{\text{eff}}(r) = s_{0}(r) + \Big\lvert 4\delta_{2}\sin(4\theta - 3\phi) + 4\delta_{1}(wx + yz) \Big\rvert + \gamma_{\text{ex}}\left(\frac{r}{R_{\text{wall}}}\right)^{2}
-   $$
+$$
+s_{\text{eff}}(r) = s_{0}(r) + \Big\lvert 4\delta_{2}\sin(4\theta - 3\phi) + 4\delta_{1}(wx + yz) \Big\rvert + \gamma_{\text{ex}}\left(\frac{r}{R_{\text{wall}}}\right)^{2}
+$$
 
    where $s_0(r) = \frac{r}{q_0}\frac{dq_0}{dr}$ is the baseline magnetic shear of a smooth standard tokamak, the absolute-value term captures the sign-independent local shear gradient magnitude of the 4-phase arm ($w, x, y, z$) cross-coupling and helical wrinkles that tear apart turbulent eddies, and $\gamma_{\text{ex}}(r/R_{\text{wall}})^2$ ($\gamma_{\text{ex}} = 0.35$) provides quadratic radial shear reinforcement toward the outer boundary while leaving core shear undisturbed ($r \to 0$). Amplified magnetic shear ($s_{\text{eff}} \gg s_0$) shreds micro-turbulence via sheared flow before macroscopic magnetic islands can grow.
 
